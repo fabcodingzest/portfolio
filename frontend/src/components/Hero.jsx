@@ -42,8 +42,6 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
           {/* Left Side - Text Content */}
           <div className="text-center lg:text-left order-2 lg:order-1">
-          {/* Left Side - Text Content */}
-          <div className="text-center lg:text-left order-2 lg:order-1">
             {/* Greeting */}
             <div className="mb-4 animate-fade-in-down">
               <span className="text-[#00D9FF] text-sm sm:text-base font-medium tracking-wide">
