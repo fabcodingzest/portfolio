@@ -42,77 +42,95 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
           {/* Left Side - Text Content */}
           <div className="text-center lg:text-left order-2 lg:order-1">
-          {/* Greeting */}
-          <div className="mb-6 animate-fade-in-down">
-            <span className="text-[#00D9FF] text-sm sm:text-base font-medium tracking-wide">
-              Hi there, I'm
-            </span>
+          {/* Left Side - Text Content */}
+          <div className="text-center lg:text-left order-2 lg:order-1">
+            {/* Greeting */}
+            <div className="mb-4 animate-fade-in-down">
+              <span className="text-[#00D9FF] text-sm sm:text-base font-medium tracking-wide">
+                Hi there, I'm
+              </span>
+            </div>
+
+            {/* Name */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-down animation-delay-200">
+              {portfolioData.personal.name}
+            </h1>
+
+            {/* Typing Effect Title */}
+            <div className="h-10 sm:h-12 mb-4 animate-fade-in-down animation-delay-400">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-muted-foreground">
+                {displayedText}
+                <span className="animate-pulse">|</span>
+              </h2>
+            </div>
+
+            {/* Tagline */}
+            <p className="text-base sm:text-lg text-muted-foreground mb-8 animate-fade-in-up animation-delay-600">
+              {portfolioData.personal.tagline}
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8 animate-fade-in-up animation-delay-800">
+              <Button
+                size="lg"
+                onClick={() => scrollToSection('projects')}
+                className="bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90 font-medium px-8"
+              >
+                View My Work
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => scrollToSection('contact')}
+                className="border-[#00D9FF] text-[#00D9FF] hover:bg-[#00D9FF]/10 font-medium px-8"
+              >
+                Get In Touch
+              </Button>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex gap-6 justify-center lg:justify-start animate-fade-in-up animation-delay-1000">
+              <a
+                href={portfolioData.personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+                aria-label="GitHub"
+              >
+                <Github className="w-6 h-6" />
+              </a>
+              <a
+                href={portfolioData.personal.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-6 h-6" />
+              </a>
+              <a
+                href={`mailto:${portfolioData.personal.email}`}
+                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+                aria-label="Email"
+              >
+                <Mail className="w-6 h-6" />
+              </a>
+            </div>
           </div>
 
-          {/* Name */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-4 animate-fade-in-down animation-delay-200">
-            {portfolioData.personal.name}
-          </h1>
-
-          {/* Typing Effect Title */}
-          <div className="h-12 sm:h-16 mb-6 animate-fade-in-down animation-delay-400">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-muted-foreground">
-              {displayedText}
-              <span className="animate-pulse">|</span>
-            </h2>
-          </div>
-
-          {/* Tagline */}
-          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-in-up animation-delay-600">
-            {portfolioData.personal.tagline}
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 animate-fade-in-up animation-delay-800">
-            <Button
-              size="lg"
-              onClick={() => scrollToSection('projects')}
-              className="bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90 font-medium px-8"
-            >
-              View My Work
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => scrollToSection('contact')}
-              className="border-[#00D9FF] text-[#00D9FF] hover:bg-[#00D9FF]/10 font-medium px-8"
-            >
-              Get In Touch
-            </Button>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex gap-6 justify-center animate-fade-in-up animation-delay-1000">
-            <a
-              href={portfolioData.personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
-              aria-label="GitHub"
-            >
-              <Github className="w-6 h-6" />
-            </a>
-            <a
-              href={portfolioData.personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-6 h-6" />
-            </a>
-            <a
-              href={`mailto:${portfolioData.personal.email}`}
-              className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
-              aria-label="Email"
-            >
-              <Mail className="w-6 h-6" />
-            </a>
+          {/* Right Side - 3D Scene */}
+          <div className="order-1 lg:order-2 animate-fade-in-up animation-delay-400">
+            <div className="relative w-full aspect-square lg:aspect-auto lg:h-[500px] rounded-2xl overflow-hidden border border-border/50 bg-card/30 backdrop-blur-sm">
+              <Suspense
+                fallback={
+                  <div className="flex items-center justify-center h-full">
+                    <Loader2 className="w-8 h-8 animate-spin text-[#00D9FF]" />
+                  </div>
+                }
+              >
+                <DeveloperScene3D />
+              </Suspense>
+            </div>
           </div>
         </div>
       </div>
