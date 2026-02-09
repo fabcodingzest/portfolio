@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import React, { useEffect, useState, Suspense } from 'react';
+import { Github, Linkedin, Mail, Loader2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { portfolioData } from '../data/mock';
+import DeveloperScene3D from './DeveloperScene3D';
 
 const Hero = () => {
   const [displayedText, setDisplayedText] = useState('');
@@ -37,8 +38,10 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32">
-        <div className="max-w-4xl mx-auto text-center">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
+          {/* Left Side - Text Content */}
+          <div className="text-center lg:text-left order-2 lg:order-1">
           {/* Greeting */}
           <div className="mb-6 animate-fade-in-down">
             <span className="text-[#00D9FF] text-sm sm:text-base font-medium tracking-wide">
