@@ -29,10 +29,11 @@ const Hero = () => {
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/20">
-        {/* Floating Elements */}
-        <div className="floating-element absolute top-20 left-10 w-32 h-32 rounded-full bg-[#00D9FF]/10 blur-3xl"></div>
-        <div className="floating-element-delayed absolute bottom-40 right-20 w-40 h-40 rounded-full bg-[#00D9FF]/10 blur-3xl"></div>
-        <div className="floating-element absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-[#FF6B35]/10 blur-2xl"></div>
+        {/* Floating 3D Elements */}
+        <div className="floating-element absolute top-20 left-10 w-32 h-32 rounded-full bg-[#00D9FF]/20 blur-3xl"></div>
+        <div className="floating-element-delayed absolute bottom-40 right-20 w-40 h-40 rounded-full bg-[#00D9FF]/20 blur-3xl"></div>
+        <div className="floating-element absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-[#FF6B35]/15 blur-2xl"></div>
+        <div className="floating-element-delayed absolute top-40 right-1/3 w-36 h-36 rounded-full bg-[#00D9FF]/15 blur-3xl"></div>
       </div>
 
       {/* Content */}
