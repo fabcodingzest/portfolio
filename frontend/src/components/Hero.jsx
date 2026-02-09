@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from './ui/button';
 import { portfolioData } from '../data/mock';
 
@@ -37,7 +37,7 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32">
         <div className="max-w-4xl mx-auto text-center">
           {/* Greeting */}
           <div className="mb-6 animate-fade-in-down">
@@ -90,6 +90,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+              aria-label="GitHub"
             >
               <Github className="w-6 h-6" />
             </a>
@@ -98,26 +99,20 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+              aria-label="LinkedIn"
             >
               <Linkedin className="w-6 h-6" />
             </a>
             <a
               href={`mailto:${portfolioData.personal.email}`}
               className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+              aria-label="Email"
             >
               <Mail className="w-6 h-6" />
             </a>
           </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <button
-        onClick={() => scrollToSection('skills')}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer"
-      >
-        <ChevronDown className="w-8 h-8 text-[#00D9FF]" />
-      </button>
     </section>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Code2, Palette, Server, Wrench } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Badge } from './ui/badge';
 import { portfolioData } from '../data/mock';
 
 const SkillCard = ({ category, skills, icon: Icon, delay }) => {
@@ -46,23 +47,15 @@ const SkillCard = ({ category, skills, icon: Icon, delay }) => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
+          <div className="flex flex-wrap gap-2">
             {skills.map((skill, index) => (
-              <div key={index} className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium">{skill.name}</span>
-                  <span className="text-xs text-muted-foreground">{skill.level}%</span>
-                </div>
-                <div className="h-2 bg-muted rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#00D9FF] to-[#00A3CC] rounded-full transition-all duration-1000 ease-out"
-                    style={{
-                      width: isVisible ? `${skill.level}%` : '0%',
-                      transitionDelay: `${delay + index * 100}ms`
-                    }}
-                  />
-                </div>
-              </div>
+              <Badge
+                key={index}
+                variant="secondary"
+                className="text-sm px-3 py-1.5 hover:bg-[#00D9FF]/20 hover:text-[#00D9FF] transition-colors cursor-default"
+              >
+                {skill.name}
+              </Badge>
             ))}
           </div>
         </CardContent>

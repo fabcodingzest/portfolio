@@ -34,8 +34,8 @@ const Navbar = ({ theme, toggleTheme }) => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-background/80 backdrop-blur-lg border-b border-border'
-          : 'bg-transparent'
+          ? 'bg-background/95 backdrop-blur-lg border-b border-border shadow-lg'
+          : 'bg-background/80 backdrop-blur-md border-b border-border/50'
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,16 +86,18 @@ const Navbar = ({ theme, toggleTheme }) => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollToSection(link.id)}
-                className="block w-full text-left py-3 text-base font-medium hover:text-[#00D9FF] transition-colors"
-              >
-                {link.name}
-              </button>
-            ))}
+          <div className="md:hidden pb-4 bg-background/95 backdrop-blur-lg">
+            <div className="space-y-1 pt-2">
+              {navLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollToSection(link.id)}
+                  className="block w-full text-left px-4 py-3 text-base font-medium hover:text-[#00D9FF] hover:bg-muted/50 transition-colors rounded-md"
+                >
+                  {link.name}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
