@@ -39,38 +39,43 @@ const Navbar = ({ theme, toggleTheme }) => {
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <button
             onClick={() => scrollToSection('hero')}
-            className="text-xl sm:text-2xl font-bold hover:text-primary transition-colors"
+            className="text-xl font-bold hover:text-primary transition-colors"
           >
-            FR<span className="text-[#00D9FF]">.</span>
+            FR<span className="text-emerald-500">.</span>
           </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8 gap-8 lg:gap-16">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollToSection(link.id)}
-                className="text-sm font-medium hover:text-[#00D9FF] transition-colors"
-              >
-                {link.name}
-              </button>
-            ))}
+          {/* Desktop Navigation - Centered with gap */}
+          <div className="hidden md:flex items-center justify-center flex-1 mx-8">
+            <div className="flex items-center gap-8">
+              {navLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollToSection(link.id)}
+                  className="text-sm font-medium hover:text-emerald-500 transition-colors"
+                >
+                  {link.name}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {/* Theme Toggle - Outside nav links */}
+          <div className="hidden md:block">
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              className="hidden md:flex"
             >
               {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
+          </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center space-x-2">
+          <div className="flex md:hidden items-center gap-2">
             <Button variant="ghost" size="icon" onClick={toggleTheme}>
               {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
@@ -86,13 +91,13 @@ const Navbar = ({ theme, toggleTheme }) => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden pb-4 bg-background/95 backdrop-blur-lg">
+          <div className="md:hidden pb-4 bg-background/95 backdrop-blur-lg border-t border-border">
             <div className="space-y-1 pt-2">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className="block w-full text-left px-4 py-3 text-base font-medium hover:text-[#00D9FF] hover:bg-muted/50 transition-colors rounded-md"
+                  className="block w-full text-left px-4 py-3 text-base font-medium hover:text-emerald-500 hover:bg-muted/50 transition-colors rounded-md"
                 >
                   {link.name}
                 </button>

@@ -1,5 +1,5 @@
-import React, { useEffect, useState, Suspense } from 'react';
-import { Github, Linkedin, Mail, Loader2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from './ui/button';
 import { portfolioData } from '../data/mock';
 import DeveloperScene3D from './DeveloperScene3D';
@@ -31,20 +31,20 @@ const Hero = () => {
       {/* Animated Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/20">
         {/* Floating 3D Elements */}
-        <div className="floating-element absolute top-20 left-10 w-32 h-32 rounded-full bg-[#00D9FF]/20 blur-3xl"></div>
-        <div className="floating-element-delayed absolute bottom-40 right-20 w-40 h-40 rounded-full bg-[#00D9FF]/20 blur-3xl"></div>
-        <div className="floating-element absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-[#FF6B35]/15 blur-2xl"></div>
-        <div className="floating-element-delayed absolute top-40 right-1/3 w-36 h-36 rounded-full bg-[#00D9FF]/15 blur-3xl"></div>
+        <div className="floating-element absolute top-20 left-10 w-32 h-32 rounded-full bg-emerald-500/20 blur-3xl"></div>
+        <div className="floating-element-delayed absolute bottom-40 right-20 w-40 h-40 rounded-full bg-emerald-500/20 blur-3xl"></div>
+        <div className="floating-element absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-emerald-400/15 blur-2xl"></div>
+        <div className="floating-element-delayed absolute top-40 right-1/3 w-36 h-36 rounded-full bg-emerald-500/15 blur-3xl"></div>
       </div>
 
       {/* Content */}
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pb-24">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
           {/* Left Side - Text Content */}
           <div className="text-center lg:text-left order-2 lg:order-1">
             {/* Greeting */}
             <div className="mb-4 animate-fade-in-down">
-              <span className="text-[#00D9FF] text-sm sm:text-base font-medium tracking-wide">
+              <span className="text-emerald-500 text-sm sm:text-base font-medium tracking-wide">
                 Hi there, I'm
               </span>
             </div>
@@ -72,7 +72,7 @@ const Hero = () => {
               <Button
                 size="lg"
                 onClick={() => scrollToSection('projects')}
-                className="bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90 font-medium px-8"
+                className="bg-emerald-500 text-white hover:bg-emerald-600 font-medium px-8"
               >
                 View My Work
               </Button>
@@ -80,7 +80,7 @@ const Hero = () => {
                 size="lg"
                 variant="outline"
                 onClick={() => scrollToSection('contact')}
-                className="border-[#00D9FF] text-[#00D9FF] hover:bg-[#00D9FF]/10 font-medium px-8"
+                className="border-emerald-500 text-emerald-500 hover:bg-emerald-500/10 font-medium px-8"
               >
                 Get In Touch
               </Button>
@@ -92,7 +92,7 @@ const Hero = () => {
                 href={portfolioData.personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+                className="text-muted-foreground hover:text-emerald-500 transition-all hover:scale-110"
                 aria-label="GitHub"
               >
                 <Github className="w-6 h-6" />
@@ -101,14 +101,14 @@ const Hero = () => {
                 href={portfolioData.personal.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+                className="text-muted-foreground hover:text-emerald-500 transition-all hover:scale-110"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-6 h-6" />
               </a>
               <a
                 href={`mailto:${portfolioData.personal.email}`}
-                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
+                className="text-muted-foreground hover:text-emerald-500 transition-all hover:scale-110"
                 aria-label="Email"
               >
                 <Mail className="w-6 h-6" />
@@ -119,15 +119,7 @@ const Hero = () => {
           {/* Right Side - 3D Scene */}
           <div className="order-1 lg:order-2 animate-fade-in-up animation-delay-400">
             <div className="relative w-full aspect-square lg:aspect-auto lg:h-[500px] rounded-2xl overflow-hidden border border-border/50 bg-card/30 backdrop-blur-sm">
-              <Suspense
-                fallback={
-                  <div className="flex items-center justify-center h-full">
-                    <Loader2 className="w-8 h-8 animate-spin text-[#00D9FF]" />
-                  </div>
-                }
-              >
-                <DeveloperScene3D />
-              </Suspense>
+              <DeveloperScene3D />
             </div>
           </div>
         </div>
