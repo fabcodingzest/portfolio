@@ -31,7 +31,7 @@ code {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00D9FF;
+  background: #10B981;
 }
 
 /* Smooth Scroll */
@@ -120,6 +120,21 @@ html {
 /* Card 3D effect prep */
 .perspective-1000 {
   perspective: 1000px;
+}
+
+/* Responsive Typography for small screens */
+@media (max-width: 380px) {
+  html {
+    font-size: 14px;
+  }
+  
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
 }
 
 @layer base {
