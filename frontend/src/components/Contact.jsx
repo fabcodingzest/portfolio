@@ -6,10 +6,6 @@ import { Textarea } from './ui/textarea';
 import { Button } from './ui/button';
 import { portfolioData } from '../data/mock';
 import { useToast } from '../hooks/use-toast';
-import axios from 'axios';
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -34,13 +30,31 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await axios.post(`${API}/contact/submit`, formData);
-      
-      if (response.data.success) {
+      // Web3Forms endpoint
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: 'YOUR_WEB3FORMS_ACCESS_KEY', // Replace with your Web3Forms access key
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          from_name: 'Portfolio Contact Form',
+          replyto: formData.email
+        })
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
         setIsSubmitted(true);
         toast({
           title: "Message sent successfully!",
-          description: response.data.message
+          description: "Thank you for reaching out. I'll get back to you soon."
         });
 
         // Reset form after 2 seconds
@@ -48,12 +62,14 @@ const Contact = () => {
           setFormData({ name: '', email: '', subject: '', message: '' });
           setIsSubmitted(false);
         }, 2000);
+      } else {
+        throw new Error(result.message || 'Failed to send message');
       }
     } catch (error) {
       console.error('Error submitting form:', error);
       toast({
         title: "Error sending message",
-        description: error.response?.data?.detail || "Please try again or email me directly.",
+        description: "Please try again or email me directly at " + portfolioData.personal.email,
         variant: "destructive"
       });
     } finally {
@@ -62,11 +78,11 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-32">
+    <section id="contact" className="py-16 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Get In Touch
             </h2>
@@ -84,12 +100,12 @@ const Contact = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-[#00D9FF] mt-0.5" />
+                    <Mail className="w-5 h-5 text-emerald-500 mt-0.5" />
                     <div>
                       <p className="text-sm font-medium mb-1">Email</p>
                       <a
                         href={`mailto:${portfolioData.personal.email}`}
-                        className="text-sm text-muted-foreground hover:text-[#00D9FF] transition-colors break-all"
+                        className="text-sm text-muted-foreground hover:text-emerald-500 transition-colors break-all"
                       >
                         {portfolioData.personal.email}
                       </a>
@@ -97,38 +113,12 @@ const Contact = () => {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-[#00D9FF] mt-0.5" />
+                    <MapPin className="w-5 h-5 text-emerald-500 mt-0.5" />
                     <div>
                       <p className="text-sm font-medium mb-1">Location</p>
                       <p className="text-sm text-muted-foreground">{portfolioData.personal.location}</p>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-lg">Social Links</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <a
-                    href={portfolioData.personal.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-[#00D9FF] transition-colors"
-                  >
-                    <span className="font-medium">GitHub</span>
-                    <span>→</span>
-                  </a>
-                  <a
-                    href={portfolioData.personal.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-[#00D9FF] transition-colors"
-                  >
-                    <span className="font-medium">LinkedIn</span>
-                    <span>→</span>
-                  </a>
                 </CardContent>
               </Card>
             </div>
@@ -206,7 +196,7 @@ const Contact = () => {
 
                     <Button
                       type="submit"
-                      className="w-full bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90 font-medium"
+                      className="w-full bg-emerald-500 text-white hover:bg-emerald-600 font-medium"
                       disabled={isSubmitting || isSubmitted}
                     >
                       {isSubmitting ? (
