@@ -9,6 +9,7 @@ const ExperienceCard = ({ experience, delay }) => {
   const cardRef = useRef(null);
 
   useEffect(() => {
+    const currentRef = cardRef.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -18,13 +19,13 @@ const ExperienceCard = ({ experience, delay }) => {
       { threshold: 0.1 }
     );
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
     };
   }, []);
@@ -42,10 +43,15 @@ const ExperienceCard = ({ experience, delay }) => {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex-1">
               <CardTitle className="text-xl mb-2">{experience.position}</CardTitle>
-              <div className="flex items-center gap-2 text-[#00D9FF] font-semibold mb-2">
+              <a
+                href={experience.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-emerald-500 hover:text-emerald-600 font-semibold mb-2 transition-colors w-fit"
+              >
                 <Briefcase className="w-4 h-4" />
                 <span>{experience.company}</span>
-              </div>
+              </a>
               <div className="flex flex-col sm:flex-row gap-2 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Calendar className="w-4 h-4" />
@@ -69,9 +75,9 @@ const ExperienceCard = ({ experience, delay }) => {
           <div className="space-y-2">
             <h4 className="font-semibold text-sm">Key Achievements:</h4>
             <ul className="space-y-2">
-              {experience.achievements.slice(0, 5).map((achievement, index) => (
+              {experience.achievements.map((achievement, index) => (
                 <li key={index} className="flex items-start gap-2 text-sm">
-                  <span className="text-[#00D9FF] mt-1">▸</span>
+                  <span className="text-emerald-500 mt-1">▸</span>
                   <span className="text-muted-foreground">{achievement}</span>
                 </li>
               ))}
@@ -94,11 +100,11 @@ const ExperienceCard = ({ experience, delay }) => {
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-20 sm:py-32 bg-muted/30">
+    <section id="experience" className="py-16 sm:py-20 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Work Experience
             </h2>

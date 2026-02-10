@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Github, Star } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
@@ -11,6 +11,7 @@ const ProjectCard = ({ project, delay }) => {
   const cardRef = useRef(null);
 
   useEffect(() => {
+    const currentRef = cardRef.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -20,13 +21,13 @@ const ProjectCard = ({ project, delay }) => {
       { threshold: 0.1 }
     );
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
     };
   }, []);
@@ -50,14 +51,23 @@ const ProjectCard = ({ project, delay }) => {
           transformStyle: 'preserve-3d'
         }}
       >
+        {/* Project Image */}
+        {project.image && (
+          <div className="w-full h-48 overflow-hidden rounded-t-lg bg-muted">
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+              onError={(e) => {
+                e.target.style.display = 'none';
+              }}
+            />
+          </div>
+        )}
+
         <CardHeader>
           <div className="flex items-start justify-between">
-            <CardTitle className="text-xl flex items-center gap-2">
-              {project.title}
-              {project.featured && (
-                <Star className="w-5 h-5 text-[#FF6B35] fill-[#FF6B35]" />
-              )}
-            </CardTitle>
+            <CardTitle className="text-xl">{project.title}</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -66,9 +76,9 @@ const ProjectCard = ({ project, delay }) => {
           {/* Highlights */}
           {project.highlights && project.highlights.length > 0 && (
             <ul className="space-y-2">
-              {project.highlights.slice(0, 3).map((highlight, index) => (
+              {project.highlights.map((highlight, index) => (
                 <li key={index} className="flex items-start gap-2 text-sm">
-                  <span className="text-[#00D9FF] mt-1">▸</span>
+                  <span className="text-emerald-500 mt-1">▸</span>
                   <span className="text-muted-foreground">{highlight}</span>
                 </li>
               ))}
@@ -94,15 +104,12 @@ const ProjectCard = ({ project, delay }) => {
             </Button>
           )}
           {project.live && (
-            <Button size="sm" asChild className="flex-1 bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90">
+            <Button size="sm" asChild className="flex-1 bg-emerald-500 text-white hover:bg-emerald-600">
               <a href={project.live} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="w-4 h-4 mr-2" />
                 Live Demo
               </a>
             </Button>
-          )}
-          {!project.github && !project.live && (
-            <div className="text-sm text-muted-foreground italic">Private Project</div>
           )}
         </CardFooter>
       </Card>
@@ -111,15 +118,12 @@ const ProjectCard = ({ project, delay }) => {
 };
 
 const Projects = () => {
-  const featuredProjects = portfolioData.projects.filter((p) => p.featured);
-  const otherProjects = portfolioData.projects.filter((p) => !p.featured);
-
   return (
-    <section id="projects" className="py-20 sm:py-32">
+    <section id="projects" className="py-16 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Featured Projects
             </h2>
@@ -128,28 +132,12 @@ const Projects = () => {
             </p>
           </div>
 
-          {/* Featured Projects */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
-            {featuredProjects.map((project, index) => (
+          {/* Projects Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            {portfolioData.projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} delay={index * 100} />
             ))}
           </div>
-
-          {/* Other Projects */}
-          {otherProjects.length > 0 && (
-            <>
-              <h3 className="text-2xl font-bold mb-8 text-center">Other Projects</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {otherProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    delay={(featuredProjects.length + index) * 100}
-                  />
-                ))}
-              </div>
-            </>
-          )}
         </div>
       </div>
     </section>
