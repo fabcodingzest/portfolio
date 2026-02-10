@@ -3,6 +3,7 @@ export const portfolioData = {
     name: "Fabeha Rizvi",
     title: "Frontend Developer",
     tagline: "Building responsive web & cross-platform mobile experiences",
+    taglineExtended: "Open to exciting opportunities and collaborations",
     location: "Delhi, India",
     email: "fabcodingzest@gmail.com",
     phone: "+91 7678153321",
@@ -54,8 +55,8 @@ export const portfolioData = {
         "Context API for state management"
       ],
       github: "https://github.com/fabcodingzest/React-Movie-Library",
-      live: null,
-      image: "https://raw.githubusercontent.com/fabcodingzest/React-Movie-Library/main/screenshot.png",
+      live: "",
+      image: "https://via.placeholder.com/600x400/1a1a1a/00D9FF?text=React+Movie+Library",
       featured: true
     },
     {
@@ -70,8 +71,8 @@ export const portfolioData = {
         "User profile & dashboard interfaces"
       ],
       github: "https://github.com/fabcodingzest/TradeByte",
-      live: null,
-      image: null,
+      live: "",
+      image: "https://via.placeholder.com/600x400/1a1a1a/00D9FF?text=TradeByte",
       featured: true
     }
   ],
@@ -110,7 +111,7 @@ export const portfolioData = {
       description: "Developed responsive web applications for a healthcare platform.",
       achievements: [
         "Built patient portal with appointment booking system and Redux state management",
-        "Integrated RESTful APIs enabling real-time data sync across 1000+ patient records",
+        "Integrated RESTful APIs enabling real-time data synchronization",
         "Implemented secure payment workflows with third-party API and comprehensive error handling",
         "Delivered production-ready features consistently within 2-week agile sprint cycles"
       ],
