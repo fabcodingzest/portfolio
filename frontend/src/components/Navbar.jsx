@@ -45,7 +45,7 @@ const Navbar = ({ theme, toggleTheme }) => {
             onClick={() => scrollToSection('hero')}
             className="text-xl font-bold hover:text-primary transition-colors"
           >
-            FR<span className="text-emerald-500">.</span>
+            FR<span className="text-[#00D9FF]">.</span>
           </button>
 
           {/* Desktop Navigation - Centered with gap */}
@@ -55,7 +55,7 @@ const Navbar = ({ theme, toggleTheme }) => {
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className="text-sm font-medium hover:text-emerald-500 transition-colors"
+                  className="text-sm font-medium hover:text-[#00D9FF] transition-colors"
                 >
                   {link.name}
                 </button>
@@ -97,7 +97,7 @@ const Navbar = ({ theme, toggleTheme }) => {
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className="block w-full text-left px-4 py-3 text-base font-medium hover:text-emerald-500 hover:bg-muted/50 transition-colors rounded-md"
+                  className="block w-full text-left px-4 py-3 text-base font-medium hover:text-[#00D9FF] hover:bg-muted/50 transition-colors rounded-md"
                 >
                   {link.name}
                 </button>

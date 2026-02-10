@@ -31,10 +31,10 @@ const Hero = () => {
       {/* Animated Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/20">
         {/* Floating 3D Elements */}
-        <div className="floating-element absolute top-20 left-10 w-32 h-32 rounded-full bg-emerald-500/20 blur-3xl"></div>
-        <div className="floating-element-delayed absolute bottom-40 right-20 w-40 h-40 rounded-full bg-emerald-500/20 blur-3xl"></div>
-        <div className="floating-element absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-emerald-400/15 blur-2xl"></div>
-        <div className="floating-element-delayed absolute top-40 right-1/3 w-36 h-36 rounded-full bg-emerald-500/15 blur-3xl"></div>
+        <div className="floating-element absolute top-20 left-10 w-32 h-32 rounded-full bg-[#00D9FF]/20 blur-3xl"></div>
+        <div className="floating-element-delayed absolute bottom-40 right-20 w-40 h-40 rounded-full bg-[#00D9FF]/20 blur-3xl"></div>
+        <div className="floating-element absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-[#FF6B35]/15 blur-2xl"></div>
+        <div className="floating-element-delayed absolute top-40 right-1/3 w-36 h-36 rounded-full bg-[#00D9FF]/15 blur-3xl"></div>
       </div>
 
       {/* Content */}
@@ -44,7 +44,7 @@ const Hero = () => {
           <div className="text-center lg:text-left order-2 lg:order-1">
             {/* Greeting */}
             <div className="mb-4 animate-fade-in-down">
-              <span className="text-emerald-500 text-sm sm:text-base font-medium tracking-wide">
+              <span className="text-[#00D9FF] text-sm sm:text-base font-medium tracking-wide">
                 Hi there, I'm
               </span>
             </div>
@@ -63,8 +63,13 @@ const Hero = () => {
             </div>
 
             {/* Tagline */}
-            <p className="text-base sm:text-lg text-muted-foreground mb-8 animate-fade-in-up animation-delay-600">
+            <p className="text-base sm:text-lg text-muted-foreground mb-2 animate-fade-in-up animation-delay-600">
               {portfolioData.personal.tagline}
+            </p>
+            
+            {/* Open to opportunities */}
+            <p className="text-sm sm:text-base text-[#00D9FF] mb-8 animate-fade-in-up animation-delay-700">
+              {portfolioData.personal.taglineExtended}
             </p>
 
             {/* CTA Buttons */}
@@ -72,7 +77,7 @@ const Hero = () => {
               <Button
                 size="lg"
                 onClick={() => scrollToSection('projects')}
-                className="bg-emerald-500 text-white hover:bg-emerald-600 font-medium px-8"
+                className="bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90 font-medium px-8"
               >
                 View My Work
               </Button>
@@ -80,7 +85,7 @@ const Hero = () => {
                 size="lg"
                 variant="outline"
                 onClick={() => scrollToSection('contact')}
-                className="border-emerald-500 text-emerald-500 hover:bg-emerald-500/10 font-medium px-8"
+                className="border-[#00D9FF] text-[#00D9FF] hover:bg-[#00D9FF]/10 font-medium px-8"
               >
                 Get In Touch
               </Button>
@@ -92,7 +97,7 @@ const Hero = () => {
                 href={portfolioData.personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-emerald-500 transition-all hover:scale-110"
+                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
                 aria-label="GitHub"
               >
                 <Github className="w-6 h-6" />
@@ -101,14 +106,14 @@ const Hero = () => {
                 href={portfolioData.personal.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-emerald-500 transition-all hover:scale-110"
+                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-6 h-6" />
               </a>
               <a
                 href={`mailto:${portfolioData.personal.email}`}
-                className="text-muted-foreground hover:text-emerald-500 transition-all hover:scale-110"
+                className="text-muted-foreground hover:text-[#00D9FF] transition-all hover:scale-110"
                 aria-label="Email"
               >
                 <Mail className="w-6 h-6" />
