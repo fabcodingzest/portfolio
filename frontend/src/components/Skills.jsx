@@ -9,6 +9,7 @@ const SkillCard = ({ category, skills, icon: Icon, delay }) => {
   const cardRef = useRef(null);
 
   useEffect(() => {
+    const currentRef = cardRef.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -18,13 +19,13 @@ const SkillCard = ({ category, skills, icon: Icon, delay }) => {
       { threshold: 0.1 }
     );
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
     };
   }, []);
@@ -40,8 +41,8 @@ const SkillCard = ({ category, skills, icon: Icon, delay }) => {
       <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-2 border-border/50 bg-card/50 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-[#00D9FF]/10">
-              <Icon className="w-6 h-6 text-[#00D9FF]" />
+            <div className="p-2 rounded-lg bg-emerald-500/10">
+              <Icon className="w-6 h-6 text-emerald-500" />
             </div>
             <span>{category}</span>
           </CardTitle>
@@ -52,7 +53,7 @@ const SkillCard = ({ category, skills, icon: Icon, delay }) => {
               <Badge
                 key={index}
                 variant="secondary"
-                className="text-sm px-3 py-1.5 hover:bg-[#00D9FF]/20 hover:text-[#00D9FF] transition-colors cursor-default"
+                className="text-sm px-3 py-1.5 hover:bg-emerald-500/20 hover:text-emerald-500 transition-colors cursor-default"
               >
                 {skill.name}
               </Badge>
@@ -93,11 +94,11 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 sm:py-32 bg-muted/30">
+    <section id="skills" className="py-16 sm:py-20 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Skills & Expertise
             </h2>
