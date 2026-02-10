@@ -29,21 +29,32 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      toast({
-        title: "Message sent successfully!",
-        description: "Thank you for reaching out. I'll get back to you soon."
-      });
+    try {
+      const response = await axios.post(`${API}/contact/submit`, formData);
+      
+      if (response.data.success) {
+        setIsSubmitted(true);
+        toast({
+          title: "Message sent successfully!",
+          description: response.data.message
+        });
 
-      // Reset form after 2 seconds
-      setTimeout(() => {
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        setIsSubmitted(false);
-      }, 2000);
-    }, 1500);
+        // Reset form after 2 seconds
+        setTimeout(() => {
+          setFormData({ name: '', email: '', subject: '', message: '' });
+          setIsSubmitted(false);
+        }, 2000);
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      toast({
+        title: "Error sending message",
+        description: error.response?.data?.detail || "Please try again or email me directly.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
