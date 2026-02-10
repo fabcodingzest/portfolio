@@ -78,7 +78,7 @@ const ProjectCard = ({ project, delay }) => {
             <ul className="space-y-2">
               {project.highlights.map((highlight, index) => (
                 <li key={index} className="flex items-start gap-2 text-sm">
-                  <span className="text-emerald-500 mt-1">▸</span>
+                  <span className="text-[#00D9FF] mt-0.5 flex-shrink-0">▸</span>
                   <span className="text-muted-foreground">{highlight}</span>
                 </li>
               ))}
@@ -103,14 +103,24 @@ const ProjectCard = ({ project, delay }) => {
               </a>
             </Button>
           )}
-          {project.live && (
-            <Button size="sm" asChild className="flex-1 bg-emerald-500 text-white hover:bg-emerald-600">
+          <Button 
+            size="sm" 
+            asChild={!!project.live} 
+            disabled={!project.live}
+            className="flex-1 bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90"
+          >
+            {project.live ? (
               <a href={project.live} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="w-4 h-4 mr-2" />
                 Live Demo
               </a>
-            </Button>
-          )}
+            ) : (
+              <span>
+                <ExternalLink className="w-4 h-4 mr-2" />
+                Live Demo
+              </span>
+            )}
+          </Button>
         </CardFooter>
       </Card>
     </div>
@@ -119,11 +129,11 @@ const ProjectCard = ({ project, delay }) => {
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-16 sm:py-20">
+    <section id="projects" className="py-12 sm:py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Featured Projects
             </h2>
