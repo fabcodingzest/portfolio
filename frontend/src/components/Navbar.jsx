@@ -49,7 +49,7 @@ const Navbar = ({ theme, toggleTheme }) => {
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-8 gap-8 lg:gap-16">
             {navLinks.map((link) => (
               <button
                 key={link.id}
@@ -59,15 +59,15 @@ const Navbar = ({ theme, toggleTheme }) => {
                 {link.name}
               </button>
             ))}
+          </div>
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              className="ml-4"
+              className="hidden md:flex"
             >
               {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
-          </div>
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center space-x-2">
