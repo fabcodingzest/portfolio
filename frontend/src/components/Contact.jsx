@@ -78,16 +78,16 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20">
+    <section id="contact" className="py-12 sm:py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-              Get In Touch
+              Let's Work Together
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Have a project in mind or want to collaborate? Feel free to reach out!
+              I'm currently open to new opportunities! Whether you have a project in mind or just want to connect, feel free to reach out.
             </p>
           </div>
 
@@ -100,12 +100,12 @@ const Contact = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-emerald-500 mt-0.5" />
+                    <Mail className="w-5 h-5 text-[#00D9FF] mt-0.5" />
                     <div>
                       <p className="text-sm font-medium mb-1">Email</p>
                       <a
                         href={`mailto:${portfolioData.personal.email}`}
-                        className="text-sm text-muted-foreground hover:text-emerald-500 transition-colors break-all"
+                        className="text-sm text-muted-foreground hover:text-[#00D9FF] transition-colors break-all"
                       >
                         {portfolioData.personal.email}
                       </a>
@@ -113,7 +113,7 @@ const Contact = () => {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-emerald-500 mt-0.5" />
+                    <MapPin className="w-5 h-5 text-[#00D9FF] mt-0.5" />
                     <div>
                       <p className="text-sm font-medium mb-1">Location</p>
                       <p className="text-sm text-muted-foreground">{portfolioData.personal.location}</p>
@@ -187,7 +187,7 @@ const Contact = () => {
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Tell me about your project or idea..."
+                        placeholder="Tell me about your project or opportunity..."
                         rows={6}
                         required
                         disabled={isSubmitting || isSubmitted}
@@ -196,7 +196,7 @@ const Contact = () => {
 
                     <Button
                       type="submit"
-                      className="w-full bg-emerald-500 text-white hover:bg-emerald-600 font-medium"
+                      className="w-full bg-[#00D9FF] text-black hover:bg-[#00D9FF]/90 font-medium"
                       disabled={isSubmitting || isSubmitted}
                     >
                       {isSubmitting ? (

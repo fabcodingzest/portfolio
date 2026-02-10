@@ -47,7 +47,7 @@ const ExperienceCard = ({ experience, delay }) => {
                 href={experience.companyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-emerald-500 hover:text-emerald-600 font-semibold mb-2 transition-colors w-fit"
+                className="flex items-center gap-2 text-[#00D9FF] hover:text-[#00D9FF]/80 font-semibold mb-2 transition-colors w-fit"
               >
                 <Briefcase className="w-4 h-4" />
                 <span>{experience.company}</span>
@@ -77,7 +77,7 @@ const ExperienceCard = ({ experience, delay }) => {
             <ul className="space-y-2">
               {experience.achievements.map((achievement, index) => (
                 <li key={index} className="flex items-start gap-2 text-sm">
-                  <span className="text-emerald-500 mt-1">▸</span>
+                  <span className="text-[#00D9FF] mt-0.5 flex-shrink-0">▸</span>
                   <span className="text-muted-foreground">{achievement}</span>
                 </li>
               ))}
@@ -100,11 +100,11 @@ const ExperienceCard = ({ experience, delay }) => {
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-16 sm:py-20 bg-muted/30">
+    <section id="experience" className="py-12 sm:py-16 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Work Experience
             </h2>
