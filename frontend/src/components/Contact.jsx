@@ -6,6 +6,10 @@ import { Textarea } from './ui/textarea';
 import { Button } from './ui/button';
 import { portfolioData } from '../data/mock';
 import { useToast } from '../hooks/use-toast';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Contact = () => {
   const [formData, setFormData] = useState({
