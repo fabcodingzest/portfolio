@@ -1,19 +1,21 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from models import ContactMessageCreate, ContactMessageResponse, ContactMessage
-from motor.motor_asyncio import AsyncIOMotorClient
-import os
+from motor.motor_asyncio import AsyncIOMotorDatabase
 import logging
 
 router = APIRouter(prefix="/api/contact", tags=["contact"])
 logger = logging.getLogger(__name__)
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# We'll pass the db as a dependency from the main app
+async def get_db():
+    from server import db
+    return db
 
 @router.post("/submit", response_model=ContactMessageResponse)
-async def submit_contact_form(contact_data: ContactMessageCreate):
+async def submit_contact_form(
+    contact_data: ContactMessageCreate,
+    db: AsyncIOMotorDatabase = Depends(get_db)
+):
     """
     Submit a contact form message
     """
@@ -41,7 +43,7 @@ async def submit_contact_form(contact_data: ContactMessageCreate):
         )
 
 @router.get("/messages")
-async def get_all_messages():
+async def get_all_messages(db: AsyncIOMotorDatabase = Depends(get_db)):
     """
     Get all contact messages (for admin)
     """
